@@ -12,13 +12,10 @@ import { useUser } from "@/context/UserContext";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
 
 export default function ModernFeed() {
-  const { blockedPoetIds, blockPoet, unblockPoet, reportPoet, following, allPoets, allPoems, updateGlobalPoem } = useUser();
+  const { blockedPoetIds, following, allPoets, allPoems, updateGlobalPoem } = useUser();
   const [activeTab, setActiveTab] = useState("RECENT");
   const isVisible = useScrollHeader();
   
-  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
-  const [reportReason, setReportReason] = useState("");
-  const [poetToReport, setPoetToReport] = useState<{id: string, name: string} | null>(null);
 
   const tabs = ["YOUR FEED", "RECENT", "FOLLOWING"];
 
