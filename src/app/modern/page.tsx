@@ -74,16 +74,6 @@ export default function ModernFeed() {
     });
   };
 
-  const handleReportPoet = () => {
-    if (poetToReport && reportReason.trim()) {
-      reportPoet(poetToReport.id, poetToReport.name, reportReason);
-      setIsReportModalOpen(false);
-      setReportReason("");
-      setPoetToReport(null);
-      alert("Report submitted successfully.");
-    }
-  };
-
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white font-sans transition-colors duration-300">
       {/* Feed Filter Tabs */}
