@@ -14,7 +14,9 @@ import {
   Send,
   CornerDownRight,
   Pin,
-  Trash2
+  Trash2,
+  Ban,
+  ShieldAlert
 } from "lucide-react";
 import Link from "next/link";
 import { MOCK_POETS, MOCK_POEMS, Poet, Poem } from "@/types";
