@@ -191,46 +191,7 @@ export default function ModernFeed() {
           </div>
         </main>
 
-        <Dialog open={isReportModalOpen} onOpenChange={setIsReportModalOpen}>
-          <DialogContent className="max-w-md p-8 bg-white dark:bg-black border border-gray-100 dark:border-zinc-900 rounded-[32px] shadow-2xl z-[100]">
-            <DialogHeader className="mb-6">
-              <DialogTitle className="text-2xl font-black uppercase tracking-tighter">Report {poetToReport?.name}</DialogTitle>
-              <DialogDescription className="text-xs font-bold uppercase tracking-widest opacity-40 mt-2">
-                Help us keep WordStack a safe and respectful community.
-              </DialogDescription>
-            </DialogHeader>
-            
-            <div className="space-y-6">
-              <div className="space-y-3">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Reason for reporting</label>
-                <textarea
-                  value={reportReason}
-                  onChange={(e) => setReportReason(e.target.value)}
-                  placeholder="Tell us what's wrong..."
-                  className="w-full h-32 p-4 bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl text-sm focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-all resize-none font-medium"
-                />
-              </div>
-            </div>
-
-            <DialogFooter className="mt-8 flex gap-3">
-              <button
-                onClick={() => setIsReportModalOpen(false)}
-                className="flex-1 px-6 py-4 bg-gray-50 dark:bg-zinc-900 text-xs font-bold uppercase tracking-widest rounded-2xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleReportPoet}
-                disabled={!reportReason.trim()}
-                className="flex-1 px-6 py-4 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-widest rounded-2xl hover:opacity-80 disabled:opacity-20 transition-all shadow-lg"
-              >
-                Submit Report
-              </button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
-        {/* FAB */}
+          {/* FAB */}
 
       <Link 
         href="/create"
