@@ -155,7 +155,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setIsPro(value);
     localStorage.setItem("wordstack-is-pro", value.toString());
   };
-  const [isAdmin, setIsAdmin] = useState(true); // Default to true for demo
+  const [isAdmin, setIsAdmin] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
