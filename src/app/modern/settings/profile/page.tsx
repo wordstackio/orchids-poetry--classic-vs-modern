@@ -40,7 +40,6 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }
 export default function ProfileSettings() {
   const router = useRouter();
   const { isPro, updateMyProfile, allPoems } = useUser();
-  const isVisible = useScrollHeader(isPickingPoem);
 
   // Seed from mock poet (in a real app, this comes from auth context)
   const seedPoet = MOCK_POETS[isPro ? "lee_creator" : "liz_poet"];
@@ -60,6 +59,8 @@ export default function ProfileSettings() {
   const [saved, setSaved] = useState(false);
   const [addingLink, setAddingLink] = useState(false);
   const [isPickingPoem, setIsPickingPoem] = useState(false);
+
+  const isVisible = useScrollHeader(isPickingPoem);
 
   const myPoems = allPoems.filter((p: GlobalPoem) => p.authorId === seedPoet.id);
   const pinnedPoem = myPoems.find((p: GlobalPoem) => p.id === pinnedPoemId);
