@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background square with rounded corners -->
+  <rect width="32" height="32" rx="7" fill="#ff4d4d"/>
+  <!-- Stacked lines (word stack) -->
+  <rect x="6" y="8" width="20" height="3" rx="1.5" fill="white"/>
+  <rect x="6" y="14.5" width="14" height="3" rx="1.5" fill="white"/>
+  <rect x="6" y="21" width="17" height="3" rx="1.5" fill="white"/>
+</svg>
