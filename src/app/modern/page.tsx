@@ -5,28 +5,11 @@ import {
   Heart, 
   MessageSquare, 
   PenTool, 
-  MoreHorizontal,
-  Ban,
-  ShieldAlert
 } from "lucide-react";
 import Link from "next/link";
 import { Poem, Poet } from "@/types";
 import { useUser } from "@/context/UserContext";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogDescription,
-} from "@/components/ui/dialog";
 
 export default function ModernFeed() {
   const { blockedPoetIds, blockPoet, unblockPoet, reportPoet, following, allPoets, allPoems, updateGlobalPoem } = useUser();
