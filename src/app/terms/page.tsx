@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Shield } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Read the WordStack Terms of Service. Understand your rights and responsibilities when using the WordStack poetry platform.",
+  openGraph: {
+    title: "Terms of Service — WordStack",
+    description: "WordStack Terms of Service — your rights and responsibilities on the platform.",
+    url: "https://wordstack.app/terms",
+  },
+};
 
 export default function TermsPage() {
   return (
