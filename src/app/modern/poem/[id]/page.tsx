@@ -234,33 +234,51 @@ export default function PoemDetail() {
                 <MoreHorizontal size={24} strokeWidth={1.5} />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48 p-1 bg-white dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl shadow-xl">
-              {isOwnPoem && (
-                <>
-                  <DropdownMenuItem 
-                    onClick={handlePin}
-                    className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
-                  >
-                    <Pin size={16} className={isPinned ? "fill-current" : ""} />
-                    {isPinned ? "Unpin Poem" : "Pin to Profile"}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    onClick={handleDelete}
-                    className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
-                  >
-                    <Trash2 size={16} />
-                    Delete Poem
-                  </DropdownMenuItem>
-                </>
-              )}
-              <DropdownMenuItem 
-                onClick={handleShare}
-                className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
-              >
-                <Share2 size={16} />
-                Share Poem
-              </DropdownMenuItem>
-            </DropdownMenuContent>
+              <DropdownMenuContent align="end" className="w-48 p-1 bg-white dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl shadow-xl">
+                {isOwnPoem && (
+                  <>
+                    <DropdownMenuItem 
+                      onClick={handlePin}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                    >
+                      <Pin size={16} className={isPinned ? "fill-current" : ""} />
+                      {isPinned ? "Unpin Poem" : "Pin to Profile"}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      onClick={handleDelete}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
+                    >
+                      <Trash2 size={16} />
+                      Delete Poem
+                    </DropdownMenuItem>
+                  </>
+                )}
+                <DropdownMenuItem 
+                  onClick={handleShare}
+                  className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                >
+                  <Share2 size={16} />
+                  Share Poem
+                </DropdownMenuItem>
+                {!isOwnPoem && (
+                  <>
+                    <DropdownMenuItem 
+                      onClick={handleBlockPoet}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                    >
+                      <Ban size={16} className="text-red-500" />
+                      Block Poet
+                    </DropdownMenuItem>
+                    <DropdownMenuItem 
+                      onClick={() => setIsReportModalOpen(true)}
+                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
+                    >
+                      <ShieldAlert size={16} />
+                      Report Poet
+                    </DropdownMenuItem>
+                  </>
+                )}
+              </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </header>
