@@ -113,7 +113,22 @@ export default function PoemDetail() {
     }
   };
 
-  const handleShare = async () => {
+  const handleBlockPoet = () => {
+    if (!poet) return;
+    blockPoet(poet.id, poet.name);
+    router.back();
+  };
+
+  const handleReportPoet = () => {
+    if (reportReason.trim() && poet) {
+      reportPoet(poet.id, poet.name, reportReason);
+      setIsReportModalOpen(false);
+      setReportReason("");
+      alert("Report submitted successfully.");
+    }
+  };
+
+  const commentsEnabled = poem?.commentsEnabled !== false;
   const isSaved = isPoemSaved(id);
   const isVisible = useScrollHeader();
 
