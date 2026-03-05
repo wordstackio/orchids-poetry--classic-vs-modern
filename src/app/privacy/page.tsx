@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Lock } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Read the WordStack Privacy Policy. Learn how we collect, use, and protect your data on the WordStack poetry platform.",
+  openGraph: {
+    title: "Privacy Policy — WordStack",
+    description: "How WordStack collects, uses, and protects your personal data.",
+    url: "https://wordstack.app/privacy",
+  },
+};
 
 export default function PrivacyPage() {
   return (
