@@ -100,98 +100,144 @@ function socialIcon(type: SocialLink["type"]) {
     );
   }
 
+  const hasPoems = poetPoems.length > 0;
+
   // Pro poets get Poems + About + Links tabs; free poets only see Poems
   const tabs: Tab[] = poet.isPro ? ["Poems", "About", "Links"] : ["Poems"];
 
+  // Shared sticky nav (used for all profile states)
+  const stickyNav = (
+    <header className={`sticky top-0 md:top-[64px] z-30 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-gray-100 dark:border-zinc-900 px-4 py-3 transition-all duration-500 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-[calc(100%+64px)]"}`}>
+      <div className="max-w-2xl mx-auto flex items-center justify-between">
+        <button
+          onClick={() => router.back()}
+          className="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+        >
+          <ArrowLeft size={24} strokeWidth={1.5} />
+        </button>
+        <div className="text-center">
+          <h2 className="text-sm font-bold tracking-widest uppercase leading-tight">{poet.name}</h2>
+          {hasPoems && <p className="text-[10px] opacity-40 uppercase tracking-tighter">{poetPoems.length} Poems</p>}
+        </div>
+        <div className="flex items-center gap-1">
+          <button className="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
+            <Share2 size={24} strokeWidth={1.5} />
+          </button>
+          {!isOwnProfile && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
+                  <MoreHorizontal size={24} strokeWidth={1.5} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 p-1 bg-white dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl shadow-xl">
+                <DropdownMenuItem
+                  onClick={() => isBlocked ? unblockPoet(id) : blockPoet(id, poet.name)}
+                  className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
+                >
+                  <Ban size={16} className={isBlocked ? "text-green-500" : "text-red-500"} />
+                  {isBlocked ? "Unblock Poet" : "Block Poet"}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setIsReportModalOpen(true)}
+                  className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
+                >
+                  <ShieldAlert size={16} />
+                  Report Poet
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+
+  // Shared report dialog
+  const reportDialog = (
+    <Dialog open={isReportModalOpen} onOpenChange={setIsReportModalOpen}>
+      <DialogContent className="max-w-md p-8 bg-white dark:bg-black border border-gray-100 dark:border-zinc-900 rounded-[32px] shadow-2xl">
+        <DialogHeader className="mb-6">
+          <DialogTitle className="text-2xl font-black uppercase tracking-tighter">Report {poet.name}</DialogTitle>
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest opacity-40 mt-2">
+            Help us keep WordStack a safe and respectful community.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Reason for reporting</label>
+            <textarea
+              value={reportReason}
+              onChange={(e) => setReportReason(e.target.value)}
+              placeholder="Tell us what's wrong..."
+              className="w-full h-32 p-4 bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl text-sm focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-all resize-none font-medium"
+            />
+          </div>
+        </div>
+        <DialogFooter className="mt-8 flex gap-3">
+          <button
+            onClick={() => setIsReportModalOpen(false)}
+            className="flex-1 px-6 py-4 bg-gray-50 dark:bg-zinc-900 text-xs font-bold uppercase tracking-widest rounded-2xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleReport}
+            disabled={!reportReason.trim()}
+            className="flex-1 px-6 py-4 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-widest rounded-2xl hover:opacity-80 disabled:opacity-20 transition-all shadow-lg"
+          >
+            Submit Report
+          </button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+
+  // ── No poems published yet ─────────────────────────────────────────────────
+  if (!hasPoems) {
+    return (
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 pb-20">
+        {stickyNav}
+        {reportDialog}
+        <div className="max-w-2xl mx-auto px-4 pt-16 flex flex-col items-center text-center">
+          <div className="w-28 h-28 rounded-full overflow-hidden border-4 border-white dark:border-black shadow-lg mb-6">
+            <img src={poet.avatar} alt={poet.name} className="w-full h-full object-cover" />
+          </div>
+          <h1 className="text-2xl font-bold mb-1">{poet.name}</h1>
+          <p className="text-sm opacity-40 font-medium mb-6">{poet.handle}</p>
+          <p className="font-[family-name:var(--font-medium-serif)] text-lg leading-relaxed opacity-60 max-w-xs">
+            Love poetry. Here to discover new voices and the classics.
+          </p>
+          {isOwnProfile && (
+            <Link
+              href="/modern/settings/profile"
+              className="mt-8 px-6 py-3 border border-gray-200 dark:border-zinc-800 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-gray-50 dark:hover:bg-zinc-900 transition-colors"
+            >
+              Edit Profile
+            </Link>
+          )}
+          {!isOwnProfile && (
+            <button
+              onClick={() => setIsFollowed(!isFollowed)}
+              className={`mt-8 px-8 py-2 rounded-full font-bold text-xs uppercase tracking-widest transition-all ${
+                isFollowed
+                  ? "bg-gray-100 dark:bg-zinc-800 text-black dark:text-white"
+                  : "bg-black dark:bg-white text-white dark:text-black hover:opacity-80"
+              }`}
+            >
+              {isFollowed ? "Following" : "Follow"}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ── Has poems: full profile ────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 pb-20">
-      {/* Sticky nav */}
-      <header className={`sticky top-0 md:top-[64px] z-30 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-gray-100 dark:border-zinc-900 px-4 py-3 transition-all duration-500 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-[calc(100%+64px)]"}`}>
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <button
-            onClick={() => router.back()}
-            className="p-2 -ml-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
-          >
-            <ArrowLeft size={24} strokeWidth={1.5} />
-          </button>
-          <div className="text-center">
-            <h2 className="text-sm font-bold tracking-widest uppercase leading-tight">{poet.name}</h2>
-            <p className="text-[10px] opacity-40 uppercase tracking-tighter">{poetPoems.length} Poems</p>
-          </div>
-            <div className="flex items-center gap-1">
-              <button className="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
-                <Share2 size={24} strokeWidth={1.5} />
-              </button>
-              
-              {!isOwnProfile && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button className="p-2 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
-                      <MoreHorizontal size={24} strokeWidth={1.5} />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-48 p-1 bg-white dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl shadow-xl">
-                    <DropdownMenuItem 
-                      onClick={() => isBlocked ? unblockPoet(id) : blockPoet(id, poet.name)}
-                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
-                    >
-                      <Ban size={16} className={isBlocked ? "text-green-500" : "text-red-500"} />
-                      {isBlocked ? "Unblock Poet" : "Block Poet"}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem 
-                      onClick={() => setIsReportModalOpen(true)}
-                      className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
-                    >
-                      <ShieldAlert size={16} />
-                      Report Poet
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </div>
-          </div>
-        </header>
-
-        {/* Report Dialog */}
-        <Dialog open={isReportModalOpen} onOpenChange={setIsReportModalOpen}>
-          <DialogContent className="max-w-md p-8 bg-white dark:bg-black border border-gray-100 dark:border-zinc-900 rounded-[32px] shadow-2xl">
-            <DialogHeader className="mb-6">
-              <DialogTitle className="text-2xl font-black uppercase tracking-tighter">Report {poet.name}</DialogTitle>
-              <DialogDescription className="text-xs font-bold uppercase tracking-widest opacity-40 mt-2">
-                Help us keep WordStack a safe and respectful community.
-              </DialogDescription>
-            </DialogHeader>
-            
-            <div className="space-y-6">
-              <div className="space-y-3">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Reason for reporting</label>
-                <textarea
-                  value={reportReason}
-                  onChange={(e) => setReportReason(e.target.value)}
-                  placeholder="Tell us what's wrong..."
-                  className="w-full h-32 p-4 bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl text-sm focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-all resize-none font-medium"
-                />
-              </div>
-            </div>
-
-            <DialogFooter className="mt-8 flex gap-3">
-              <button
-                onClick={() => setIsReportModalOpen(false)}
-                className="flex-1 px-6 py-4 bg-gray-50 dark:bg-zinc-900 text-xs font-bold uppercase tracking-widest rounded-2xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleReport}
-                disabled={!reportReason.trim()}
-                className="flex-1 px-6 py-4 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-widest rounded-2xl hover:opacity-80 disabled:opacity-20 transition-all shadow-lg"
-              >
-                Submit Report
-              </button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
+      {stickyNav}
+      {reportDialog}
 
       {/* Header image (Pro only) */}
       {poet.isPro && poet.headerImage && (
@@ -264,8 +310,8 @@ function socialIcon(type: SocialLink["type"]) {
           </div>
         </div>
 
-          {/* Pro Analytics — only visible to the account owner */}
-          {poet.isPro && isOwnProfile && poet.analytics && (
+        {/* Pro Analytics — only visible to the account owner */}
+        {poet.isPro && isOwnProfile && poet.analytics && (
           <div className="mb-8 p-6 bg-gray-50 dark:bg-zinc-900 rounded-2xl">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
@@ -304,12 +350,12 @@ function socialIcon(type: SocialLink["type"]) {
               <Pin size={12} className="rotate-45" />
               Pinned Poem
             </div>
-              <Link href={`/modern/poem/${pinnedPoem.id}`} className="block group">
-                <div className={`p-8 border-2 border-black dark:border-white rounded-2xl hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all ${pinnedPoem.alignment === "center" ? "text-center" : "text-left"}`}>
-                  <h2 className="text-3xl font-[family-name:var(--font-medium-serif)] font-bold mb-4">{pinnedPoem.title}</h2>
-                  <p className="text-lg font-[family-name:var(--font-medium-serif)] opacity-70 line-clamp-2">{pinnedPoem.excerpt}</p>
-                </div>
-              </Link>
+            <Link href={`/modern/poem/${pinnedPoem.id}`} className="block group">
+              <div className={`p-8 border-2 border-black dark:border-white rounded-2xl hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all ${pinnedPoem.alignment === "center" ? "text-center" : "text-left"}`}>
+                <h2 className="text-3xl font-[family-name:var(--font-medium-serif)] font-bold mb-4">{pinnedPoem.title}</h2>
+                <p className="text-lg font-[family-name:var(--font-medium-serif)] opacity-70 line-clamp-2">{pinnedPoem.excerpt}</p>
+              </div>
+            </Link>
           </div>
         )}
 
@@ -335,59 +381,48 @@ function socialIcon(type: SocialLink["type"]) {
           </div>
         )}
 
-        {/* Poems tab (always shown for free; active tab for pro) */}
-          {(activeTab === "Poems" || !poet.isPro) && (
-            <div className="space-y-12">
-              {poetPoems.filter(p => p.id !== poet.pinnedPoemId).map(poem => (
-                <div key={poem.id} className={`pb-8 border-b border-gray-50 dark:border-zinc-900 last:border-0 ${poem.alignment === "center" ? "text-center" : "text-left"}`}>
-                  <Link href={`/modern/poem/${poem.id}`}>
-                    <h2 className="text-2xl font-[family-name:var(--font-medium-serif)] font-bold mb-4 hover:opacity-60 transition-opacity">
-                      {poem.title}
-                    </h2>
+        {/* Poems tab */}
+        {(activeTab === "Poems" || !poet.isPro) && (
+          <div className="space-y-12">
+            {poetPoems.filter(p => p.id !== poet.pinnedPoemId).map(poem => (
+              <div key={poem.id} className={`pb-8 border-b border-gray-50 dark:border-zinc-900 last:border-0 ${poem.alignment === "center" ? "text-center" : "text-left"}`}>
+                <Link href={`/modern/poem/${poem.id}`}>
+                  <h2 className="text-2xl font-[family-name:var(--font-medium-serif)] font-bold mb-4 hover:opacity-60 transition-opacity">
+                    {poem.title}
+                  </h2>
+                </Link>
+                <Link href={`/modern/poem/${poem.id}`}>
+                  <p className="text-lg font-[family-name:var(--font-medium-serif)] text-gray-600 dark:text-gray-400 mb-6 line-clamp-3 whitespace-pre-wrap hover:opacity-80 transition-opacity">
+                    {poem.excerpt}
+                  </p>
+                </Link>
+                <div className="mt-4 mb-6 flex items-center justify-between">
+                  <Link href={`/modern/poem/${poem.id}`} className="text-[#ff4d4d] font-bold text-sm hover:underline">
+                    Read more
                   </Link>
-                  <Link href={`/modern/poem/${poem.id}`}>
-                    <p className="text-lg font-[family-name:var(--font-medium-serif)] text-gray-600 dark:text-gray-400 mb-6 line-clamp-3 whitespace-pre-wrap hover:opacity-80 transition-opacity">
-                      {poem.excerpt}
-                    </p>
-                  </Link>
-
-                  <div className={`mt-4 mb-6 flex items-center justify-between`}>
-                    <Link 
-                      href={`/modern/poem/${poem.id}`}
-                      className="text-[#ff4d4d] font-bold text-sm hover:underline"
-                    >
-                      Read more
-                    </Link>
-                    
-                    {poem.tags && poem.tags.length > 0 && (
-                      <div className="flex gap-2">
-                        {poem.tags.map(tag => (
-                          <Link 
-                            key={tag}
-                            href={`/tag/${tag.toLowerCase()}`}
-                            className="px-2 py-0.5 bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-md text-[8px] font-black uppercase tracking-widest hover:border-[#ff4d4d] hover:text-[#ff4d4d] transition-all"
-                          >
-                            {tag}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                    <div className={`flex items-center gap-6 text-[10px] font-bold opacity-40 uppercase tracking-widest`}>
-                      <span className="flex items-center gap-1.5"><Heart size={14} /> {poem.likes}</span>
-                      <span className="flex items-center gap-1.5"><MessageSquare size={14} /> {poem.comments}</span>
-                      <span>{poem.time}</span>
+                  {poem.tags && poem.tags.length > 0 && (
+                    <div className="flex gap-2">
+                      {poem.tags.map(tag => (
+                        <Link
+                          key={tag}
+                          href={`/tag/${tag.toLowerCase()}`}
+                          className="px-2 py-0.5 bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-md text-[8px] font-black uppercase tracking-widest hover:border-[#ff4d4d] hover:text-[#ff4d4d] transition-all"
+                        >
+                          {tag}
+                        </Link>
+                      ))}
                     </div>
-                  </div>
-                ))}
-
-                {poetPoems.length === 0 && (
-                  <p className="text-center opacity-30 font-[family-name:var(--font-medium-serif)] text-lg py-16">No poems yet.</p>
-                )}
+                  )}
+                </div>
+                <div className="flex items-center gap-6 text-[10px] font-bold opacity-40 uppercase tracking-widest">
+                  <span className="flex items-center gap-1.5"><Heart size={14} /> {poem.likes}</span>
+                  <span className="flex items-center gap-1.5"><MessageSquare size={14} /> {poem.comments}</span>
+                  <span>{poem.time}</span>
+                </div>
               </div>
-            )}
-
+            ))}
+          </div>
+        )}
 
         {/* About tab (Pro only) */}
         {poet.isPro && activeTab === "About" && (
