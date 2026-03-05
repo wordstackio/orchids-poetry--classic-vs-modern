@@ -113,7 +113,7 @@ export default function PoemDetail() {
     }
   };
 
-  const commentsEnabled = poem?.commentsEnabled !== false;
+  const handleShare = async () => {
   const isSaved = isPoemSaved(id);
   const isVisible = useScrollHeader();
 
