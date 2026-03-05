@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Mail, MessageSquare, Send } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with the WordStack team. We'd love to hear from you — feedback, questions, or partnership enquiries.",
+  openGraph: {
+    title: "Contact WordStack",
+    description: "Reach out to the WordStack team with questions or feedback.",
+    url: "https://wordstack.app/contact",
+  },
+};
 
 export default function ContactPage() {
   return (
