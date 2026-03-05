@@ -94,6 +94,8 @@ export default function PoemDetail() {
   const [likes, setLikes] = useState(poem?.likes || 0);
   const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState<Comment[]>(MOCK_COMMENTS);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("");
 
   const handlePin = () => {
     if (!isPro) {
