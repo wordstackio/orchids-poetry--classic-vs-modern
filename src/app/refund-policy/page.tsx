@@ -1,5 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Zap, CheckCircle2 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Refund Policy",
+  description:
+    "Read the WordStack Refund Policy for Pro subscriptions. Understand our cancellation and refund terms.",
+  openGraph: {
+    title: "Refund Policy — WordStack",
+    description: "WordStack Pro subscription refund and cancellation policy.",
+    url: "https://wordstack.app/refund-policy",
+  },
+};
 
 export default function RefundPolicyPage() {
   return (
