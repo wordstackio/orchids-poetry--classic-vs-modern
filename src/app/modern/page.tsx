@@ -179,40 +179,13 @@ export default function ModernFeed() {
                         <span className="text-xs font-bold">{poem.likes}</span>
                       </button>
                         <button className="hover:text-[#ff4d4d] transition-colors flex items-center gap-1.5">
-                          <MessageSquare size={20} strokeWidth={1.5} />
-                          <span className="text-xs font-bold">{poem.comments}</span>
-                        </button>
-
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <button className="hover:text-[#ff4d4d] transition-colors">
-                              <MoreHorizontal size={20} strokeWidth={1.5} />
-                            </button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="w-48 p-1 bg-white dark:bg-zinc-950 border border-gray-100 dark:border-zinc-900 rounded-2xl shadow-xl z-50">
-                            <DropdownMenuItem 
-                              onClick={() => blockPoet(author.id, author.name)}
-                              className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors"
-                            >
-                              <Ban size={16} className="text-red-500" />
-                              Block Poet
-                            </DropdownMenuItem>
-                            <DropdownMenuItem 
-                              onClick={() => {
-                                setPoetToReport({ id: author.id, name: author.name });
-                                setIsReportModalOpen(true);
-                              }}
-                              className="flex items-center gap-3 px-4 py-3 text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-xl transition-colors text-red-500"
-                            >
-                              <ShieldAlert size={16} />
-                              Report Poet
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
+                            <MessageSquare size={20} strokeWidth={1.5} />
+                            <span className="text-xs font-bold">{poem.comments}</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
+                  );
               })
             )}
           </div>
