@@ -81,7 +81,7 @@ function socialIcon(type: SocialLink["type"]) {
 
     const handleReport = () => {
       if (reportReason.trim()) {
-        reportPoet(id, poet.name, reportReason);
+          reportPoet(id, poet?.name ?? "", reportReason);
         setIsReportModalOpen(false);
         setReportReason("");
         alert("Report submitted successfully.");
