@@ -74,7 +74,7 @@ const MOCK_COMMENTS: Comment[] = [
 ];
 
 export default function PoemDetail() {
-  const { isPro, savePoem, removePoem, isPoemSaved, myPoems, updateMyProfile, allPoets, deletePoem } = useUser();
+  const { isPro, savePoem, removePoem, isPoemSaved, myPoems, updateMyProfile, allPoets, deletePoem, blockPoet, reportPoet } = useUser();
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
