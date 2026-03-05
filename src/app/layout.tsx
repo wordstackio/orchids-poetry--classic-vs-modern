@@ -26,8 +26,28 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "WordStack - Discover Poetry",
-  description: "A platform for classic and modern poetry",
+  title: {
+    default: "WordStack — Discover & Share Poetry",
+    template: "%s | WordStack",
+  },
+  description:
+    "WordStack is a poetry platform where poets share original verse, explore classic literature, and connect with readers who love the written word.",
+  metadataBase: new URL("https://wordstack.app"),
+  openGraph: {
+    type: "website",
+    siteName: "WordStack",
+    title: "WordStack — Discover & Share Poetry",
+    description:
+      "A home for poets and poetry lovers. Read, write, and share original verse and classic poems.",
+    url: "https://wordstack.app",
+  },
+  twitter: {
+    card: "summary",
+    site: "@wordstackapp",
+    title: "WordStack — Discover & Share Poetry",
+    description:
+      "A home for poets and poetry lovers. Read, write, and share original verse and classic poems.",
+  },
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
