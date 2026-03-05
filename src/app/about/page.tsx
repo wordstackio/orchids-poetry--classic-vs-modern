@@ -1,5 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Info, Feather, Globe, Heart } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About WordStack",
+  description:
+    "Learn about WordStack — a platform built for poets and poetry lovers to share original verse, explore classics, and connect with readers worldwide.",
+  openGraph: {
+    title: "About WordStack",
+    description:
+      "WordStack is a platform built for poets and poetry lovers to share original verse and explore classic literature.",
+    url: "https://wordstack.app/about",
+  },
+};
 
 export default function AboutPage() {
   return (
